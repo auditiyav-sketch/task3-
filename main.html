@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart Bank Application</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#eef3f8}
+header{background:#003366;color:#fff;padding:15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
+nav a{color:#fff;text-decoration:none;margin:0 10px}
+section{display:none;padding:30px}
+section.active{display:block}
+.hero{display:block;text-align:center;background:linear-gradient(90deg,#004080,#00b4db);color:#fff;padding:60px}
+.cards{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;margin:25px 0}
+.card{background:#fff;padding:20px;border-radius:10px;box-shadow:0 2px 8px #999;width:250px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.service{background:#fff;padding:20px;border-radius:10px;box-shadow:0 2px 8px #999}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{border:1px solid #ccc;padding:10px;text-align:center}
+th{background:#003366;color:#fff}
+form{max-width:400px;margin:auto;display:flex;flex-direction:column;gap:10px}
+input,textarea{padding:10px}
+button{padding:10px;background:#003366;color:#fff;border:none;cursor:pointer}
+footer{text-align:center;background:#003366;color:#fff;padding:15px;margin-top:20px}
+</style></head><body>
+<header><h2>🏦 Smart Bank</h2><nav>
+<a href="#" onclick="show('home')">Home</a>
+<a href="#" onclick="show('account')">Account</a>
+<a href="#" onclick="show('statement')">Statement</a>
+<a href="#" onclick="show('services')">Services</a>
+<a href="#" onclick="show('loan')">Loans</a>
+<a href="#" onclick="show('contact')">Contact</a>
+</nav></header>
+
+<section id="home" class="active">
+<div class="hero"><h1>Welcome to Smart Bank</h1><p>Fast, Secure and Digital Banking</p><br><button onclick="alert('Welcome to Smart Bank!')">Get Started</button></div>
+<div class="cards">
+<div class="card"><h3>Savings</h3><p>Balance</p><h2>₹1,20,500</h2></div>
+<div class="card"><h3>Current</h3><p>Balance</p><h2>₹82,300</h2></div>
+<div class="card"><h3>Fixed Deposit</h3><p>Investment</p><h2>₹5,50,000</h2></div>
+</div></section>
+
+<section id="account">
+<h2>Account Details</h2><br>
+<div class="card">
+<p><b>Name:</b> Rahul Kumar</p>
+<p><b>Account No:</b> XXXX XXXX 4589</p>
+<p><b>Type:</b> Savings</p>
+<p><b>Branch:</b> Coimbatore</p>
+<p><b>IFSC:</b> SMBK0001234</p>
+<p><b>Balance:</b> ₹82,450.75</p>
+</div></section>
+
+<section id="statement">
+<h2>Bank Statement</h2><br>
+<table><tr><th>Date</th><th>Description</th><th>Debit</th><th>Credit</th><th>Balance</th></tr>
+<tr><td>01-Jul</td><td>Opening</td><td>-</td><td>50000</td><td>50000</td></tr>
+<tr><td>03-Jul</td><td>Salary</td><td>-</td><td>35000</td><td>85000</td></tr>
+<tr><td>05-Jul</td><td>ATM</td><td>5000</td><td>-</td><td>80000</td></tr>
+<tr><td>10-Jul</td><td>UPI</td><td>2500</td><td>-</td><td>77500</td></tr>
+</table></section>
+
+<section id="services"><h2>Services</h2><br>
+<div class="grid">
+<div class="service">💳 Debit Card</div><div class="service">🏠 Home Loan</div>
+<div class="service">📱 Mobile Banking</div><div class="service">💵 Personal Loan</div>
+</div></section>
+
+<section id="loan"><h2>Loan Application</h2><br>
+<form onsubmit="event.preventDefault();alert('Loan Application Submitted');">
+<input placeholder="Full Name" required>
+<input placeholder="Loan Amount" required>
+<input placeholder="Mobile Number" required>
+<button>Apply</button></form></section>
+
+<section id="contact"><h2>Contact Us</h2><br>
+<form onsubmit="event.preventDefault();alert('Message Sent');">
+<input placeholder="Name" required><input type="email" placeholder="Email" required>
+<textarea placeholder="Message"></textarea><button>Send</button></form>
+</section>
+
+<footer>© 2026 Smart Bank</footer>
+<script>
+function show(id){
+document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+window.scrollTo(0,0);
+}
+</script></body></html>
